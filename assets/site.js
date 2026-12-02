@@ -1,4 +1,51 @@
 (() => {
+  const header = document.querySelector(".profile-top");
+  if (!header) return;
+
+  const root = document.documentElement;
+  const sections = [...header.querySelectorAll('.profile-nav a[href^="#"]')]
+    .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(({ section }) => section);
+  let currentLink;
+  let frame;
+
+  function updateReadingPosition() {
+    frame = undefined;
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const scrollLimit = root.scrollHeight - root.clientHeight;
+    const offset = window.scrollY;
+    const atBottom = scrollLimit > 0 && offset >= scrollLimit - 1;
+    const progress = atBottom ? 1 : Math.max(0, offset) / Math.max(1, scrollLimit);
+    header.style.setProperty("--reading-progress", progress);
+
+    const sectionBoundary = headerBottom + 28;
+    const currentSection = atBottom
+      ? sections.at(-1)
+      : sections.findLast(({ section }) => section.getBoundingClientRect().top <= sectionBoundary);
+    const nextLink = currentSection?.link;
+    if (nextLink === currentLink) return;
+    currentLink?.removeAttribute("aria-current");
+    nextLink?.setAttribute("aria-current", "location");
+    currentLink = nextLink;
+  }
+
+  function scheduleUpdate() {
+    frame ??= requestAnimationFrame(updateReadingPosition);
+  }
+
+  function updateHeaderHeight() {
+    root.style.setProperty("--home-header-height", `${header.offsetHeight}px`);
+    scheduleUpdate();
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  new ResizeObserver(updateHeaderHeight).observe(header);
+  new ResizeObserver(scheduleUpdate).observe(document.querySelector("main"));
+  updateHeaderHeight();
+})();
+
+(() => {
   const controls = document.querySelector("#archive-controls");
   const index = document.querySelector("#page-index");
   const filters = document.querySelector("#index-filters");
