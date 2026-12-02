@@ -9,8 +9,25 @@
   <link rel="stylesheet" href="style.css">
   <script src="../gate.js?v=online-20261026" data-redirect="tactile-eta-online"></script>
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/legacy-theme.css">
+  <script src="/assets/site-preferences.js"></script>
 </head>
-<body>
+<body data-legacy="online">
+<div class="legacy-site-bar">
+  <div class="legacy-site-inner">
+    <a class="legacy-site-home" href="/">B. Xie</a>
+    <nav aria-label="站点导航">
+      <a href="/#archive">网页档案</a>
+      <a href="/experience.html">经历</a>
+    </nav>
+    <div class="site-preferences">
+      <button class="theme-switch" type="button" aria-label="深酒红主题" data-en-label="Dark theme" data-zh-label="深酒红主题" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
   <header><a class="brand" href="../"><b>t.</b><span>Tactile-ETA<small>在线过程实测</small></span></a><nav><a href="../">论文伴读</a><a href="../overview/">复现总览</a><a href="../../../">项目进展 ↗</a></nav></header>
   <main>
     <section class="intro"><p class="eyebrow">NATIVE ONLINE REPRODUCTION · 2026.10.26</p><h1>从读触觉，到真实执行，<br><em>把每一步接起来。</em></h1><p class="lede">真实 Codex 会话通过作者 MCP 工具读取示范、观察环境、控制仿真机械臂，再读取动作后的触觉。这里展示实际发生的过程，任务成败按原生判定报告。</p><div class="proof-strip"><span>✓ 完整44张示范</span><span>✓ 新鲜四图观测</span><span>✓ 模型选择动作</span><span>✓ 动作后触觉回传</span></div></section>

@@ -12,8 +12,25 @@
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/legacy-theme.css">
+  <script src="/assets/site-preferences.js"></script>
 </head>
-<body>
+<body data-legacy="tactile-rollouts-2026-10-05">
+<div class="legacy-site-bar">
+  <div class="legacy-site-inner">
+    <a class="legacy-site-home" href="/">B. Xie</a>
+    <nav aria-label="站点导航">
+      <a href="/#archive">网页档案</a>
+      <a href="/experience.html">经历</a>
+    </nav>
+    <div class="site-preferences">
+      <button class="theme-switch" type="button" aria-label="深酒红主题" data-en-label="Dark theme" data-zh-label="深酒红主题" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
   <a class="skip-link" href="#main">跳到报告正文</a>
   <aside class="sidebar" aria-label="报告章节">
     <a class="brand" href="#overview"><span class="brand-mark">T<span>H</span></span><span>TacHarness<small>RESEARCH UPDATE / 2026.10.05</small></span></a>

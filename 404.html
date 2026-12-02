@@ -8,27 +8,29 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#111111">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/legacy-theme.css">
+  <script src="/assets/site-preferences.js"></script>
 </head>
-<body class="error-page">
-  <a class="skip-link" href="#error-message">跳到错误说明</a>
-
-  <div class="topline" aria-hidden="true">
-    <span>ARCHIVE ERROR</span>
-    <span>NOT CATALOGUED</span>
-    <span>404 / 404</span>
+<body class="site-error" data-legacy="">
+<div class="legacy-site-bar">
+  <div class="legacy-site-inner">
+    <a class="legacy-site-home" href="/">B. Xie</a>
+    <nav aria-label="站点导航">
+      <a href="/#archive">网页档案</a>
+      <a href="/experience.html">经历</a>
+    </nav>
+    <div class="site-preferences">
+      <button class="theme-switch" type="button" aria-label="深酒红主题" data-en-label="Dark theme" data-zh-label="深酒红主题" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
-
-  <main class="error-shell">
-    <div class="error-code" aria-hidden="true">404</div>
-    <section class="error-message" id="error-message" aria-labelledby="error-title">
-      <div>
-        <p class="section-label section-label--light">MISSING FILE / 页面未归档</p>
-        <h1 id="error-title">这个地址没有对应档案。</h1>
-        <p>它可能被移动、改名，或者从未存在。索引页保存着当前公开的全部入口。</p>
-      </div>
-      <a class="button-link" href="/">返回 SATELIUS 索引 <span aria-hidden="true">→</span></a>
-    </section>
+</div>
+  <main id="error-message">
+    <h1>404 · 页面未找到</h1>
+    <p>这个地址没有对应的页面。</p>
+    <a href="/#archive">返回网页档案 →</a>
   </main>
 </body>
 </html>

@@ -1,0 +1,214 @@
+@font-face {
+  font-family: Instrument;
+  src: url(home/instrument.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url(home/instrument-italic.woff2) format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --site-paper: #f8f5ee;
+  --site-surface: #fffcf7;
+  --site-soft: #eee6dc;
+  --site-ink: #332a29;
+  --site-muted: #6c5c58;
+  --site-line: #d4c7bd;
+  --site-wine: #672437;
+  --site-wine-strong: #521b2d;
+  --site-on-wine: #fffaf3;
+  --site-sunset: #a2533e;
+  --site-sunset-soft: #f2d9cc;
+  --site-night: #321522;
+  --site-night-soft: #492333;
+  --site-on-night: #fae9df;
+  --site-link-line: #b99b9f;
+  --site-translation: #84636a;
+  --site-ring: #fffdf8;
+  --site-display: Instrument, "Songti SC", SimSun, Georgia, serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --site-paper: #2b111d;
+  --site-surface: #391724;
+  --site-soft: #482434;
+  --site-ink: #f4e6dc;
+  --site-muted: #cfaaa9;
+  --site-line: #75495b;
+  --site-wine: #f0b9aa;
+  --site-wine-strong: #ffcfbc;
+  --site-on-wine: #351320;
+  --site-sunset: #f0a984;
+  --site-sunset-soft: #582d3a;
+  --site-link-line: #ab7480;
+  --site-translation: #d5a4a2;
+  --site-ring: #f5e8dd;
+}
+
+html[data-site-language] {
+  --paper: var(--site-paper);
+  --ink: var(--site-ink);
+  --wine: var(--site-wine);
+  --muted: var(--site-muted);
+  --line: var(--site-line);
+  --control-surface: var(--site-surface);
+  --control-active: var(--site-wine);
+  --control-active-text: var(--site-on-wine);
+  --link-line: var(--site-link-line);
+  --section-translation: var(--site-translation);
+  --portrait-ring: var(--site-ring);
+}
+
+html:lang(en) [data-language="zh"],
+html:lang(zh) [data-language="en"] { display: none; }
+
+.profile-top { background: var(--site-paper); }
+.profile-bar {
+  width: min(92%, 1120px);
+  min-height: 66px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.profile-bar a {
+  color: var(--site-wine);
+  text-decoration: none;
+}
+.profile-bar a:hover,
+.profile-bar a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+.profile-signature {
+  font: italic 31px/1 var(--site-display);
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+.profile-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 27px);
+  font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+}
+.site-preferences {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
+}
+.language-switch,
+.site-preferences .theme-switch {
+  box-sizing: border-box;
+  height: 38px;
+  border: 1px solid var(--site-line);
+  background: var(--site-surface);
+}
+.language-switch {
+  touch-action: pan-y;
+  user-select: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 42px);
+  padding: 3px;
+  border-radius: 999px;
+}
+.language-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 42px;
+  border-radius: 999px;
+  background: var(--site-wine);
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+html:lang(zh) .language-switch::before { transform: translateX(100%); }
+.site-preferences button {
+  margin: 0;
+  padding: 0;
+  color: var(--site-muted);
+  cursor: pointer;
+  font: 600 13px/1 system-ui, "Microsoft YaHei", sans-serif;
+}
+.language-switch button {
+  position: relative;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+.language-switch button[aria-pressed="true"] { color: var(--site-on-wine); }
+.site-preferences button:focus-visible,
+.profile-bar a:focus-visible {
+  outline: 2px solid var(--site-wine);
+  outline-offset: 3px;
+}
+.site-preferences .theme-switch {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 50%;
+}
+.site-preferences .theme-switch:hover {
+  color: var(--site-wine);
+  border-color: var(--site-wine);
+  transform: none;
+}
+.theme-icon {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-switch[aria-pressed="true"] .theme-icon { transform: rotate(180deg); }
+
+.experience-page {
+  margin: 0;
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+.experience-page .profile-top { border-bottom: 1px solid var(--site-line); }
+.experience {
+  width: min(88%, 680px);
+  margin: 0 auto;
+  padding-block: clamp(55px, 10vh, 105px);
+}
+.experience h1 {
+  margin: 0;
+  color: var(--site-wine);
+  font: 400 clamp(42px, 7vw, 75px)/1.1 var(--site-display);
+}
+
+@media (max-width: 700px) {
+  .profile-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 10px 0 9px;
+    gap: 8px 12px;
+  }
+  .profile-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0;
+    gap: 6px;
+    font-size: clamp(11px, 3vw, 13px);
+  }
+  .profile-bar .site-preferences { grid-row: 1; grid-column: 2; }
+  .profile-signature { font-size: 25px; }
+  .language-switch, .site-preferences .theme-switch { height: 36px; }
+  .site-preferences .theme-switch { width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-switch::before { transition: none; }
+}

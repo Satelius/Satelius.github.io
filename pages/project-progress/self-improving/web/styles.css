@@ -1,16 +1,16 @@
 :root {
-  --ink: #172426;
-  --ink-soft: #526163;
-  --paper: #f6f4ee;
-  --paper-deep: #ebe8df;
-  --white: #fffefa;
-  --teal: #0e7c79;
-  --teal-deep: #075b5a;
-  --mint: #b9e3d5;
-  --coral: #ed765d;
-  --amber: #e8b44e;
-  --navy: #14282d;
-  --line: rgba(23, 36, 38, 0.14);
+  --ink: var(--site-ink);
+  --ink-soft: var(--site-muted);
+  --paper: var(--site-paper);
+  --paper-deep: var(--site-soft);
+  --white: var(--site-surface);
+  --teal: var(--site-wine);
+  --teal-deep: var(--site-wine-strong);
+  --mint: var(--site-sunset-soft);
+  --coral: var(--site-sunset);
+  --amber: var(--site-sunset);
+  --navy: var(--site-night);
+  --line: var(--site-line);
   --shadow: 0 18px 50px rgba(18, 39, 43, 0.1);
   --radius-lg: 28px;
   --radius-md: 18px;

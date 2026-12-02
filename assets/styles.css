@@ -1,14 +1,14 @@
 :root {
-  --paper: #f1efe6;
-  --paper-bright: #fffdf4;
-  --ink: #111111;
-  --muted: #66645d;
-  --signal: #cc3300;
-  --acid: #dfff00;
-  --blue: #2447ff;
+  --paper: var(--site-paper);
+  --paper-bright: var(--site-surface);
+  --ink: var(--site-ink);
+  --muted: var(--site-muted);
+  --signal: var(--site-wine);
+  --acid: var(--site-sunset-soft);
+  --blue: var(--site-wine);
   --line: 2px solid var(--ink);
   --gutter: clamp(1rem, 3vw, 3rem);
-  --display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --display: var(--site-display);
   --sans: Inter, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }

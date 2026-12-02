@@ -8,8 +8,25 @@
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/legacy-theme.css">
+  <script src="/assets/site-preferences.js"></script>
 </head>
-<body>
+<body data-legacy="arena-online-rollout-2026-10-12">
+<div class="legacy-site-bar">
+  <div class="legacy-site-inner">
+    <a class="legacy-site-home" href="/">B. Xie</a>
+    <nav aria-label="站点导航">
+      <a href="/#archive">网页档案</a>
+      <a href="/experience.html">经历</a>
+    </nav>
+    <div class="site-preferences">
+      <button class="theme-switch" type="button" aria-label="深酒红主题" data-en-label="Dark theme" data-zh-label="深酒红主题" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <a class="brand" href="#intro"><span class="brand-mark">T</span> TacHarness <span class="brand-sub">运行说明</span></a>
   <nav aria-label="页面导航"><a href="#results">看录像</a><a href="#explorer">逐次决策</a><a href="#mapping">动作怎么执行</a><a href="#analysis">为什么失败</a><a href="#evidence">查原件</a></nav>

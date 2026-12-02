@@ -1,12 +1,12 @@
 :root {
-  --ink: #101412;
-  --paper: #f0efe7;
-  --muted: #76786f;
-  --line: #c9cbc0;
-  --acid: #dfff00;
-  --orange: #f05a28;
-  --blue: #2447ff;
-  --serif: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --ink: var(--site-ink);
+  --paper: var(--site-paper);
+  --muted: var(--site-muted);
+  --line: var(--site-line);
+  --acid: var(--site-sunset-soft);
+  --orange: var(--site-wine);
+  --blue: var(--site-wine);
+  --serif: var(--site-display);
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
 }
 

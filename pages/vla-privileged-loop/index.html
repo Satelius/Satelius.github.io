@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -10,11 +10,11 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <style>
     :root {
-      --ink: #18252c;
-      --muted: #68757a;
-      --paper: #f3eee4;
-      --card: #fffdf8;
-      --line: #d6cdbd;
+      --ink: var(--site-ink);
+      --muted: var(--site-muted);
+      --paper: var(--site-paper);
+      --card: var(--site-surface);
+      --line: var(--site-line);
       --blue: #16718f;
       --cyan: #8bd0df;
       --green: #4d8b55;
@@ -147,8 +147,11 @@
       .footer-controls, .notes { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/legacy-theme.css">
+  <script src="/assets/site-preferences.js"></script>
 </head>
-<body>
+<body data-legacy="vla-privileged-loop">
 <main class="deck" id="deck">
   <section class="slide active" data-page="01 / 20">
     <div class="cover-grid">
@@ -328,7 +331,8 @@
   </section>
 </main>
 
-<div class="footer-controls"><div class="nav"><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></div><div class="progress"><i id="progressBar"></i></div><div class="utility"><a href="../../#archive" title="首页" aria-label="返回站点首页">⌂</a><button id="notesBtn" title="讲稿">N</button><button id="fullscreenBtn" title="全屏">⛶</button></div></div>
+<div class="footer-controls">
+  <a class="legacy-slide-home" href="/#archive">← 网页档案</a><div class="nav"><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></div><div class="progress"><i id="progressBar"></i></div><div class="utility"><a href="../../#archive" title="首页" aria-label="返回站点首页">⌂</a><button id="notesBtn" title="讲稿">N</button><button id="fullscreenBtn" title="全屏">⛶</button></div></div>
 <aside class="notes" id="notes"><button class="close-notes" id="closeNotes">关闭</button><h3 id="notesTitle">讲稿</h3><div id="notesBody"></div></aside>
 
 <script>

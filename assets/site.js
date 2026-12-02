@@ -1,143 +1,76 @@
 (() => {
-  const pages = Array.isArray(window.SATELIUS_PAGES) ? window.SATELIUS_PAGES : [];
-  const pageIndex = document.querySelector("#page-index");
+  const controls = document.querySelector("#archive-controls");
+  const index = document.querySelector("#page-index");
   const filters = document.querySelector("#index-filters");
   const search = document.querySelector("#index-search");
   const status = document.querySelector("#result-status");
-  const count = document.querySelector("#entry-count");
+  if (!controls || !index || !filters || !search || !status) return;
 
-  if (!pageIndex || !filters || !search || !status || !count) {
-    return;
-  }
+  const pages = Array.isArray(window.SATELIUS_PAGES) ? window.SATELIUS_PAGES : [];
+  const staticEntries = new Map([...index.children].map((entry) => [entry.dataset.entryId, entry]));
+  const categories = new Map([
+    ["全部", "All"], ["指南", "Guides"], ["分享", "Talks"],
+    ["项目进展", "Project progress"], ["外链", "External links"],
+  ]);
 
-  document.documentElement.classList.add("has-js");
-
-  const state = {
-    category: "全部",
-    query: ""
-  };
-
-  const createElement = (tagName, className, text) => {
-    const element = document.createElement(tagName);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  };
-
-  const searchableTextFor = (page) => [
-    page.title,
-    page.label,
-    page.summary,
-    page.category,
-    ...page.tags
-  ].join(" ").toLocaleLowerCase("zh-CN");
-
-  const createTagList = (tags) => {
-    const list = createElement("ul", "entry-tags");
-    list.setAttribute("aria-label", "标签");
-
-    tags.forEach((tag) => {
-      const item = createElement("li", "", tag);
-      list.append(item);
-    });
-
-    return list;
-  };
-
-  const createEntry = (page) => {
-    const article = createElement("article", "archive-entry");
-    article.style.setProperty("--entry-accent", page.accent || "#ff4b00");
-
-    const link = createElement("a", "entry-link");
+  function buildEntry(page) {
+    const entry = document.createElement("article");
+    const heading = document.createElement("h3");
+    const link = document.createElement("a");
     link.href = page.href;
+    link.textContent = page.title;
     if (page.external) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", `${page.title}（在新标签页打开外部网站）`);
     }
+    const summary = document.createElement("p");
+    summary.textContent = page.summary;
+    heading.append(link);
+    entry.append(heading, summary);
+    index.append(entry);
+    return entry;
+  }
 
-    const number = createElement("div", "entry-number");
-    number.append(
-      createElement("span", "entry-number-main", page.number),
-      createElement("span", "entry-year", `/ ${page.year}`)
-    );
+  const entries = pages.map((page) => {
+    const element = staticEntries.get(page.id) ?? buildEntry(page);
+    const text = [
+      element.textContent, page.title, page.label, page.summary, page.category,
+      categories.get(page.category), ...page.tags,
+    ].join(" ").toLocaleLowerCase();
+    return { element, text, category: page.category };
+  });
+  if (!entries.length) return;
 
-    const main = createElement("div", "entry-main");
-    const meta = createElement("div", "entry-meta");
-    meta.append(
-      createElement("span", `entry-type ${page.external ? "entry-type--external" : ""}`, page.external ? "EXT." : "LOCAL"),
-      createElement("span", "entry-label", page.label)
-    );
-
-    const time = createElement("time", "entry-date", page.date.replaceAll("-", "."));
-    time.dateTime = page.date;
-    meta.append(time);
-
-    main.append(
-      meta,
-      createElement("h3", "entry-title", page.title),
-      createElement("p", "entry-summary", page.summary),
-      createTagList(page.tags)
-    );
-
-    const action = createElement("div", "entry-action");
-    action.append(
-      createElement("span", "entry-action-label", page.external ? "VISIT" : "OPEN"),
-      createElement("span", "entry-arrow", page.external ? "↗" : "→")
-    );
-    action.lastElementChild.setAttribute("aria-hidden", "true");
-
-    link.append(number, main, action);
-    article.append(link);
-    return article;
-  };
-
-  const render = () => {
-    const query = state.query.trim().toLocaleLowerCase("zh-CN");
-    const visiblePages = pages.filter((page) => {
-      const matchesCategory = state.category === "全部" || page.category === state.category;
-      const matchesQuery = !query || searchableTextFor(page).includes(query);
-      return matchesCategory && matchesQuery;
-    });
-
-    const fragment = document.createDocumentFragment();
-    visiblePages.forEach((page) => fragment.append(createEntry(page)));
-
-    pageIndex.replaceChildren(fragment);
-    count.textContent = String(pages.length).padStart(2, "0");
-    status.textContent = `显示 ${visiblePages.length} / ${pages.length} 条档案`;
-
-    if (!visiblePages.length) {
-      const empty = createElement("div", "empty-result");
-      empty.append(
-        createElement("p", "empty-code", "NO MATCH / 00"),
-        createElement("h3", "", "没有匹配条目"),
-        createElement("p", "", "换一个关键词，或切回“全部”。")
-      );
-      pageIndex.append(empty);
-    }
-  };
-
-  const categories = ["全部", ...new Set(pages.map((page) => page.category))];
-  categories.forEach((category) => {
-    const button = createElement("button", "filter-button", category);
+  let selectedCategory = "全部";
+  const categoryButtons = ["全部", ...new Set(entries.map((entry) => entry.category))].map((category) => {
+    const button = document.createElement("button");
     button.type = "button";
-    button.dataset.category = category;
-    button.setAttribute("aria-pressed", category === state.category ? "true" : "false");
     button.addEventListener("click", () => {
-      state.category = category;
-      filters.querySelectorAll("button").forEach((filterButton) => {
-        filterButton.setAttribute("aria-pressed", String(filterButton === button));
-      });
+      selectedCategory = category;
       render();
     });
     filters.append(button);
+    return { category, button };
   });
 
-  search.addEventListener("input", () => {
-    state.query = search.value;
-    render();
-  });
+  function render() {
+    const isChinese = document.documentElement.lang.startsWith("zh");
+    const query = search.value.trim().toLocaleLowerCase();
+    let total = 0;
+    for (const { element, text, category } of entries) {
+      const visible = (selectedCategory === "全部" || selectedCategory === category) && text.includes(query);
+      element.hidden = !visible;
+      total += Number(visible);
+    }
+    for (const { button, category } of categoryButtons) {
+      button.textContent = isChinese ? category : categories.get(category) ?? category;
+      button.setAttribute("aria-pressed", String(category === selectedCategory));
+    }
+    status.textContent = isChinese ? `显示 ${total} / ${entries.length} 条档案` : `Showing ${total} of ${entries.length} entries`;
+  }
 
+  search.addEventListener("input", render);
+  document.addEventListener("site-language-change", render);
+  controls.hidden = false;
   render();
 })();

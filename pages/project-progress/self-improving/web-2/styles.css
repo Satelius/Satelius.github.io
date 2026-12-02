@@ -1,14 +1,14 @@
 :root {
-  --ink: #17231d;
-  --muted: #637068;
-  --paper: #f4f1e9;
-  --card: #fffdf8;
-  --line: #d9ddd5;
-  --green: #1f6f4a;
-  --green-2: #3f8c63;
-  --green-soft: #dcecdf;
-  --amber: #bd7924;
-  --amber-soft: #f4e4c7;
+  --ink: var(--site-ink);
+  --muted: var(--site-muted);
+  --paper: var(--site-paper);
+  --card: var(--site-surface);
+  --line: var(--site-line);
+  --green: var(--site-wine);
+  --green-2: var(--site-wine);
+  --green-soft: var(--site-soft);
+  --amber: var(--site-sunset);
+  --amber-soft: var(--site-sunset-soft);
   --red: #a94838;
   --blue: #2659a6;
   --shadow: 0 18px 55px rgba(35, 52, 43, .09);

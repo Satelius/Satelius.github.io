@@ -1,0 +1,123 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft YaHei",sans-serif}h1,h2,h3,p,ul,dl,dd,figure{margin:0}a{color:var(--wine);text-decoration-color:#b99b9f;text-underline-offset:.21em}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid var(--wine);outline-offset:4px}.roles a,.social a{text-decoration:none}.roles a:hover,.social a:hover{text-decoration:underline}
+.hero{text-align:center}.panorama{width:min(94%,1120px);height:clamp(165px,24.5svh,250px);margin:auto;overflow:hidden;background:#64565e}.panorama img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}.person{position:relative;margin:-81px auto 0;max-width:760px;padding:0 18px 48px}
+.frame{width:174px;aspect-ratio:1/1.04;margin:auto;padding:5px;background:var(--paper);border:1px solid #bfae9c;box-shadow:0 5px 13px #25121a26}.crop{width:100%;height:100%;overflow:hidden;position:relative}.crop img{position:absolute;max-width:none;width:225%;height:auto;left:-96%;top:-1%}
+h1{margin:22px 0 16px;font:500 48px/1.1 SimSun,"Songti SC",serif;letter-spacing:.04em;color:var(--wine)}h1 span{display:block;font:italic 43px/1.18 Instrument,Georgia,serif;letter-spacing:-.02em;margin-top:3px}.roles{display:inline-grid;gap:3px;font-size:16px;line-height:1.75}.roles p span:before{content:'·';color:#9d8b85;margin:0 9px}.roles a{font-weight:650}.social{padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px 22px;list-style:none;margin:21px auto 0}.social a{display:flex;align-items:center;gap:7px;font:15px/1.6 Georgia,serif}.social img{height:17px;width:17px;object-fit:contain}.cv{font-size:13px;margin:15px auto 0;color:var(--muted)}.cv span{margin-right:10px}.cv i{margin:0 9px;color:#a9968a}
+.reading{width:min(88%,680px);margin:auto}.reading section{padding:30px 0 42px;border-top:1px solid var(--line)}h2{display:flex;gap:14px;align-items:baseline;color:var(--wine);font:500 30px/1.35 SimSun,serif;margin:0 0 20px}h2 i{font:italic 25px/1.1 Instrument,Georgia,serif;color:var(--section-translation)}.reading p,.questions dd{line-height:1.95}.reading p+p{margin-top:16px}.questions div{display:grid;grid-template-columns:84px 1fr;gap:18px;margin:17px 0}.questions dt{color:var(--wine);font-weight:650}article+article{margin-top:22px;padding-top:20px;border-top:1px dotted var(--line)}article h3{margin:6px 0;font:22px/1.35 Georgia,serif}article h3 a{color:var(--ink);text-decoration:none}article h3 a:hover{text-decoration:underline}article p,.status,article>a{font-size:14px}.status{color:var(--wine)}figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media(min-height:770px) and (min-width:721px){.person{padding-bottom:68px}h1{margin-top:26px}.panorama{height:clamp(220px,28svh,290px)}}
+@media(max-width:650px){.panorama{width:100%;height:158px}.person{margin-top:-60px;padding-bottom:34px}.frame{width:145px}h1{font-size:39px;margin-top:19px}h1 span{font-size:35px}.roles{font-size:14px}.social{max-width:320px;gap:10px 17px}.social a{font-size:14px}.reading{width:min(88%,680px)}.reading section{padding:25px 0 32px}.reading p,.questions dd{font-size:15px}h2{font-size:26px}.questions div{display:block}.questions dt{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.panorama {
+  width: 100%;
+  height: clamp(250px, 38svh, 430px);
+}
+
+.panorama img {
+  object-position: 50% 60%;
+}
+
+.frame {
+  padding: 3px;
+  border: 1px solid #51393c;
+  background: #e6dece;
+  box-shadow: 0 1px 1px #35232b40, 0 4px 6px -4px #35232b55;
+}
+
+.crop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #42293066;
+}
+
+@media (max-width: 650px) {
+  .panorama {
+    height: clamp(186px, 25svh, 240px);
+  }
+}
+
+.frame {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 4px solid #fffdf8;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 19px -9px rgb(45 24 31 / 48%),
+              0 3px 6px -3px rgb(45 24 31 / 26%);
+}
+
+.crop::after {
+  content: none;
+}
+
+.crop img {
+  width: 214%;
+  left: -85%;
+  top: 0;
+}
+
+@media (max-width: 650px) {
+  .frame {
+    border-width: 3px;
+  }
+}
+
+a { text-decoration-color: var(--link-line); }
+h2 i { color: var(--section-translation); }
+.frame { border-color: var(--portrait-ring); }
+
+html:lang(en) h2 {
+  font-family: Instrument, Georgia, serif;
+  font-size: 34px;
+}
+
+.name-primary {
+  font: 500 48px/1.1 SimSun, "Songti SC", serif;
+  letter-spacing: .04em;
+}
+
+html:lang(en) .name-primary {
+  font: 400 56px/1.05 Instrument, Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+html:lang(en) .name-secondary {
+  font: 500 25px/1.3 SimSun, "Songti SC", serif;
+  letter-spacing: .08em;
+  margin-top: 8px;
+}
+
+.roles .role-title::before {
+  content: "·";
+  color: var(--muted);
+  margin: 0 9px;
+}
+
+.roles [data-language]::before { content: none; }
+.cv [data-language] { margin: 0; }
+
+
+[data-theme="dark"] .social img[src$=".svg"] { filter: invert(1); }
+[data-theme="dark"] .social img[src$="openreview.png"] { filter: brightness(0) invert(1); }
+
+.questions div { grid-template-columns: minmax(110px, 25%) 1fr; }
+
+
+@media (max-width: 650px) {
+  .name-primary { font-size: 39px; }
+  html:lang(en) .name-primary { font-size: 46px; }
+  html:lang(en) .name-secondary { font-size: 22px; }
+  html:lang(en) h2 { font-size: 29px; }
+  .roles .role-title::before { margin: 0 5px; }
+}
+.archive-controls:not([hidden]) { display: grid; gap: 9px; margin-bottom: 18px; }
+.archive-controls label { color: var(--muted); font-size: 14px; }
+.archive-controls input { padding: 8px 12px; color: var(--ink); background: var(--control-surface); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+#archive [hidden] { display: none; }
+#index-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+#index-filters button { padding: 4px 10px; color: var(--wine); background: transparent; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+#index-filters button[aria-pressed="true"] { background: var(--control-active); color: var(--control-active-text); border-color: var(--control-active); }
+.archive-status { font-size: 13px; color: var(--muted); }
+.archive-list h3 { font-size: 20px; }
+.archive-list h3 a { color: var(--wine); }

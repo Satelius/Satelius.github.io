@@ -1,6 +1,6 @@
 # SATELIUS 个人网页档案
 
-`Satelius.github.io` 的零构建静态站点。首页是一份可搜索、可筛选的子网页索引；站内页面和外部链接的元数据统一维护在 `assets/pages-data.js`。
+`Satelius.github.io` 的零构建静态站点。首页为双语个人主页，包含可搜索、可筛选的网页档案。档案的分类和检索元数据维护在 `assets/pages-data.js`。
 
 2026-10-26：项目进展 SELF-IMPROVING 首项为[Tactile-ETA 复现结果与方法详解](pages/project-progress/self-improving/tactile-eta-paper-companion/overview/)，第二项为[逐页论文伴读](pages/project-progress/self-improving/tactile-eta-paper-companion/)。直接访问复现页后输入 PIN 会返回复现页；伴读保留独立返回路径。
 
@@ -24,44 +24,55 @@ personal_web/
 ├── 404.html
 ├── README.md
 ├── index.html
+├── experience.html
 ├── robots.txt
 ├── sitemap.xml
 ├── assets/
 │   ├── favicon.svg
 │   ├── pages-data.js
 │   ├── site.js
+│   ├── site-theme.css
+│   ├── site-preferences.js
+│   ├── legacy-theme.css
+│   ├── home/
 │   └── styles.css
 └── pages/
     ├── field-notes/
     │   └── index.html
     ├── harness-contract/
     │   ├── index.html
+├── experience.html
     │   ├── script.js
     │   └── styles.css
     ├── project-progress/
     │   ├── index.html
+├── experience.html
     │   ├── script.js
     │   ├── styles.css
     │   └── self-improving/
     │       ├── x2env/
     │       │   ├── index.html
+├── experience.html
     │       │   ├── styles.css
     │       │   ├── script.js
     │       │   ├── evidence.json
     │       │   └── assets/
     │       ├── web/
     │       │   ├── index.html
+├── experience.html
     │       │   ├── styles.css
     │       │   ├── app.js
     │       │   └── assets/
     │       └── web-2/
     │           ├── index.html
+├── experience.html
     │           ├── styles.css
     │           ├── script.js
     │           ├── assets/
     │           └── references/
     ├── stack-bowls-pi05/
     │   ├── index.html
+├── experience.html
     │   └── assets/
     │       ├── stack_bowls/
     │       ├── cover_blocks/
@@ -70,6 +81,7 @@ personal_web/
     │       └── general_pickup/
     ├── harness-skill-walkthrough/
     │   ├── index.html
+├── experience.html
     │   ├── favicon.svg
     │   └── assets/
     └── vla-privileged-loop/
@@ -144,7 +156,7 @@ Copy-Item -Recurse .\pages\field-notes .\pages\reading-list
 }
 ```
 
-保存后刷新首页。条目数量、分类筛选和检索内容会自动更新。
+保存后刷新首页。条目数量、分类筛选和检索内容会自动更新。可在 `index.html` 的档案区增加同一 ID 的双语条目，以便关闭 JavaScript 时也能访问。
 
 ## 新增外链
 

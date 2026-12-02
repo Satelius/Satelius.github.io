@@ -6,8 +6,25 @@
     if (sessionStorage.getItem("satelius-project-progress-access") !== "granted") {
       location.replace("../../?redirect=group-meeting");
     }
-  </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从“能动”到“会做” · Show-Harness 复现组会</title><link rel="stylesheet" href="style.css"></head>
-<body>
+  </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从“能动”到“会做” · Show-Harness 复现组会</title><link rel="stylesheet" href="style.css">  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/legacy-theme.css">
+  <script src="/assets/site-preferences.js"></script>
+</head>
+<body data-legacy="group-meeting">
+<div class="legacy-site-bar">
+  <div class="legacy-site-inner">
+    <a class="legacy-site-home" href="/">B. Xie</a>
+    <nav aria-label="站点导航">
+      <a href="/#archive">网页档案</a>
+      <a href="/experience.html">经历</a>
+    </nav>
+    <div class="site-preferences">
+      <button class="theme-switch" type="button" aria-label="深酒红主题" data-en-label="Dark theme" data-zh-label="深酒红主题" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
 <header><a class="brand" href="#intro">SHOW-HARNESS <span>研究进展 / 2026.09.21</span></a><div><button id="present">演示模式</button><button id="full">全屏</button></div></header>
 <nav aria-label="章节"><a href="#intro">01 问题</a><a href="#progress">02 进展</a><a href="#replay">03 看失败</a><a href="#insights">04 启发</a><a href="#next">05 下一步</a></nav>
 <main>
