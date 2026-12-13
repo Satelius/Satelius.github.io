@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://satelius.github.io/pages/flood-mobility/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M2 25h6V10h20v15h6' fill='none' stroke='%23066769' stroke-width='4'/%3E%3Ccircle cx='18' cy='25' r='4' fill='%23b72751'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive maps and paired route comparisons for seven reported floods in Singapore. Explore 14,000 simulated trips across two routing engines.">
+<title>Flood detours in Singapore · 新加坡洪水绕行图集</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="study.js"></script>
+<script defer src="maps.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header class="mast">
+ <div class="wrap"><a id="back" href="../../#archive">← Archive</a>
+ <div class="brand"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 16H32" stroke="#91a8ab" stroke-dasharray="3 2" stroke-width="2"/><path d="M2 16H7Q11 16 11 10V8Q11 3 16 3H19Q24 3 24 8V11Q24 16 29 16H32" fill="none" stroke="#00676a" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="#bd365a"/></svg><span id="brand">Singapore · Mobility atlas</span></div>
+ <button type="button" id="lang">English</button></div>
+</header>
+<main class="wrap" id="main">
+ <div id="intro">
+  <h1>Flood detours in Singapore</h1>
+  <p>Seven PUB flash flood events, 14,000 simulated trips. Each event and distance band has 100 valid pairs per engine and baseline design.</p>
+  <p>Among trips whose unconstrained routes cross an affected road, the median additional time for rerouting near the closure versus avoiding it from departure is 0.54 min for local OSM and 1.32 min for self-hosted ORS. Each estimate uses 3,500 trips. The samples differ between engines.</p>
+  <p>These are modelled differences, not observed traffic delays. The planned route and remaining-trip analyses use the same trips.</p>
+  <noscript>Enable JavaScript to explore the statistics and route maps.</noscript>
+ </div>
+ <section id="settings"></section>
+ <section id="picker" hidden></section>
+ <section id="plot">
+   <div id="actions"></div>
+   <div id="view" tabindex="-1"></div>
+   <div id="compact"></div>
+   <div class="help" id="note"></div>
+   <div id="feedback" role="status" aria-live="polite"></div>
+ </section>
+ <section id="details"></section>
+ <section id="summary"></section>
+ <section id="methods"></section>
+</main>
+<footer class="wrap" id="credit"></footer>
+</body>
+</html>

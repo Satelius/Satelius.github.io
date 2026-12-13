@@ -1,5 +1,19 @@
 window.SATELIUS_PAGES = [
   {
+    id: "flood-mobility",
+    number: "005",
+    label: "RESEARCH ATLAS 005",
+    title: "新加坡洪水绕行图集",
+    href: "./pages/flood-mobility/",
+    external: false,
+    category: "项目进展",
+    year: "2026",
+    date: "2026-12-14",
+    summary: "对照七次积水事件的提前避让与途中重规划，选择案例并导出路线图。",
+    tags: ["Flood GeoAI", "Singapore", "PUB", "OSM", "ORS", "Mobility", "洪水", "绕行"],
+    accent: "#006769"
+  },
+  {
     id: "field-notes",
     number: "001",
     label: "FIELD NOTE 001",
