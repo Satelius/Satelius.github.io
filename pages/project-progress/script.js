@@ -9,6 +9,10 @@
   const lockButton = document.querySelector("#lockButton");
   const redirect = new URLSearchParams(window.location.search).get("redirect");
   const redirectTargets = {
+    "colive": "/colive-pages/",
+    "colive-viewer": "/colive-pages/viewer.html",
+    "colive-assets": "/colive-pages/selection.html",
+    "colive-plan": "/colive-pages/selection.html?plan=g1",
     "genenv-r16-20261109": "./self-improving/genenv-r16-20261109/",
     "genenv-r16-20261109-reproduce": "./self-improving/genenv-r16-20261109/review/reproduce.html",
     "rsi-research": "./self-improving/rsi-research/",

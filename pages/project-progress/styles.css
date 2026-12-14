@@ -191,3 +191,11 @@ h1 em { color: var(--ink); background: var(--acid); font-style: normal; }
   .block-marker { font-size: 1.8rem; }
   .progress-footer { align-items: start; flex-direction: column; }
 }
+
+.project-block--colive { grid-column: 1 / -1; min-height: 0; }
+.project-block--colive .block-content h3 { line-height: 1.23; text-wrap: balance; }
+.colive-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.colive-links .entry-link { font-size: .9rem; }
+@media (min-width: 900px) {
+  .project-block--colive { grid-template-columns: 4rem 1fr 1.3fr; align-items: start; }
+}
