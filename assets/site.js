@@ -58,6 +58,7 @@
   const categories = new Map([
     ["全部", "All"], ["指南", "Guides"], ["分享", "Talks"],
     ["项目进展", "Project progress"], ["外链", "External links"],
+    ["应用作品", "Applied work"], ["服务", "Services"], ["项目框架", "Project frames"],
   ]);
 
   function buildEntry(page) {

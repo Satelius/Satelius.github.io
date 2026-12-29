@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-site-language data-title-en="x2env and TacHarness · Bingsheng Xie" data-title-zh="x2env 与 TacHarness · 谢秉声">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="applied-work">
+  <meta name="description" content="Bingsheng Xie’s work on generating robot simulation environments, replaying trajectories and diagnosing failed attempts with synchronized visual and tactile data.">
+  <title>x2env and TacHarness · Bingsheng Xie</title>
+  <link rel="canonical" href="https://satelius.github.io/pages/applied-work/x2env-tacharness/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site-theme.css">
+  <link rel="stylesheet" href="/assets/tacharness/study.css">
+  <script src="/assets/site-preferences.js"></script>
+  <script src="/assets/tacharness/figures.js" defer></script>
+</head>
+<body class="applied-page detail-page">
+  <header class="profile-top">
+    <div class="profile-bar">
+      <a class="profile-signature" href="/" aria-label="Bingsheng Xie, homepage" data-en-label="Bingsheng Xie, homepage" data-zh-label="谢秉声，首页">Bingsheng Xie</a>
+      <nav class="profile-nav" aria-label="Main navigation" data-en-label="Main navigation" data-zh-label="主导航">
+        <a href="/#about"><span data-language="en">About</span><span data-language="zh">简介</span></a>
+        <a href="/#interests"><span data-language="en">Research</span><span data-language="zh">研究</span></a>
+        <a href="/pages/applied-work/" aria-current="page"><span data-language="en">Applied Work</span><span data-language="zh">应用作品</span></a>
+        <a href="/services.html"><span data-language="en">Services</span><span data-language="zh">服务</span></a>
+        <a href="/#music"><span data-language="en">Music</span><span data-language="zh">音乐</span></a>
+      </nav>
+      <div class="site-preferences">
+        <div class="language-switch" role="group" aria-label="Language" data-en-label="Language" data-zh-label="语言">
+          <button type="button" data-locale="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-locale="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+        </div>
+        <button class="theme-switch" type="button" aria-label="Dark theme" data-en-label="Dark theme" data-zh-label="深色主题" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="study">
+    <header class="intro columns" id="result">
+      <div>
+        <p class="byline">
+          <a href="/pages/applied-work/"><span data-language="en">Applied Work</span><span data-language="zh">应用作品</span></a>
+          <span aria-hidden="true"> / </span>LV Robotics Lab
+        </p>
+        <h1 lang="en">x2env <span>+</span> TacHarness</h1>
+        <p class="lead" data-language="en">I built x2env to generate and validate robot simulations. In TacHarness, I aligned camera images, touch and actions so we could trace a failed attempt frame by frame.</p>
+        <p class="lead" data-language="zh">我开发了 x2env，用来生成和验证机器人仿真环境。在 TacHarness 中，我把画面、触觉信号和动作对齐，方便团队逐帧追查机器人在哪一步出了错。</p>
+      </div>
+      <div class="replay-result">
+        <p class="context" lang="en">LIBERO <span aria-hidden="true">/</span> <span data-language="en">Kitchen</span><span data-language="zh" lang="zh-CN">厨房场景</span></p>
+        <p class="ratio">46<span>/50</span></p>
+        <p data-language="en">successful replays after I retargeted the original trajectories to an edited kitchen layout.</p>
+        <p data-language="zh">厨房布局改变后，我重新适配了原轨迹。50 次回放中有 46 次成功。</p>
+        <a class="source" href="/assets/home/CV-en-30-11-26.pdf#page=1"><span data-language="en">Replay study · CV, p. 1</span><span data-language="zh">回放实验 · 英文简历第 1 页</span></a>
+      </div>
+    </header>
+
+    <div class="columns workbench">
+      <section id="loop" aria-label="Workshop paper figures" data-en-label="Workshop paper figures" data-zh-label="研讨会论文插图">
+        <div class="switcher" role="group" aria-label="Choose a figure" data-en-label="Choose a figure" data-zh-label="选择图示" hidden>
+          <button type="button" aria-pressed="true" aria-controls="evidence-generation" data-evidence="generation"><span data-language="en">Generation</span><span data-language="zh">生成场景</span></button>
+          <button type="button" aria-pressed="false" aria-controls="evidence-replay" data-evidence="replay"><span data-language="en">Replay</span><span data-language="zh">轨迹回放</span></button>
+          <button type="button" aria-pressed="false" aria-controls="evidence-tactile" data-evidence="tactile"><span data-language="en">Tactile</span><span data-language="zh">触觉信号</span></button>
+        </div>
+        <div class="plates" aria-live="polite">
+          <figure id="evidence-generation" data-panel="generation">
+            <a class="plate" href="/assets/tacharness/generation.jpg">
+              <img width="1680" height="840" src="/assets/tacharness/generation.jpg"
+                alt="The agent builds a scene from a request, checks object placement in simulation and repairs failed layouts."
+                data-en-alt="The agent builds a scene from a request, checks object placement in simulation and repairs failed layouts."
+                data-zh-alt="智能体从输入构建场景，在仿真中检查物体位置，调整不合理的布局后重新验证。">
+              <span class="enlarge"><span data-language="en">Full size</span><span data-language="zh">查看原图</span></span>
+            </a>
+            <figcaption>
+              <a class="source" href="/34_TacHarness_Agentic_Infrastr.pdf#page=5"><span data-language="en">Workshop paper · Fig. 3, p. 5</span><span data-language="zh">研讨会论文 · 第 5 页图 3</span></a>
+              <p data-language="en">Can the objects stay where the agent put them? The simulator checks support, contact and stability before a scene goes to DataEngine for collection.</p>
+              <p data-language="zh">智能体摆好的物体真的放得稳吗？仿真器检查支撑、接触和稳定性，场景通过验证后才交给 DataEngine 采集数据。</p>
+            </figcaption>
+          </figure>
+          <figure id="evidence-replay" data-panel="replay">
+            <a class="plate" href="/assets/tacharness/replay.jpg">
+              <img loading="lazy" width="1620" height="1420" src="/assets/tacharness/replay.jpg"
+                alt="Four keyframes for each of six tasks in LIBERO, RoboLab, UniVTAC, RLBench, LeHome and IsaacLab."
+                data-en-alt="Four keyframes for each of six tasks in LIBERO, RoboLab, UniVTAC, RLBench, LeHome and IsaacLab."
+                data-zh-alt="LIBERO、RoboLab、UniVTAC、RLBench、LeHome 与 IsaacLab 各一段任务回放，每行展示四个关键帧。">
+              <span class="enlarge"><span data-language="en">Full size</span><span data-language="zh">查看原图</span></span>
+            </a>
+            <figcaption>
+              <a class="source" href="/34_TacHarness_Agentic_Infrastr.pdf#page=8"><span data-language="en">Workshop paper · Fig. 5, p. 8</span><span data-language="zh">研讨会论文 · 第 8 页图 5</span></a>
+              <p data-language="en">Read each row from left to right. These six recorded demonstrations run on separate clocks, from moving a bowl in LIBERO to folding fabric with two arms in LeHome.</p>
+              <p data-language="zh">从左向右看同一行，就能看到一段示范怎样展开。六个环境各有自己的时间轴，包括 LIBERO 的移碗任务和 LeHome 的双臂叠衣任务。</p>
+            </figcaption>
+          </figure>
+          <figure id="evidence-tactile" data-panel="tactile">
+            <a class="plate" href="/assets/tacharness/tactile.jpg">
+              <img loading="lazy" width="1680" height="860" src="/assets/tacharness/tactile.jpg"
+                alt="Four frames in UniVTAC align two camera views, two simulated GelSight sensors and left and right press-depth maps."
+                data-en-alt="Four frames in UniVTAC align two camera views, two simulated GelSight sensors and left and right press-depth maps."
+                data-zh-alt="UniVTAC 的四个关键帧。每行将两个相机视角、两路模拟 GelSight 触觉画面和左右压入深度图对齐。">
+              <span class="enlarge"><span data-language="en">Full size</span><span data-language="zh">查看原图</span></span>
+            </a>
+            <figcaption>
+              <a class="source" href="/34_TacHarness_Agentic_Infrastr.pdf#page=13"><span data-language="en">Workshop paper · Fig. 6, p. 13</span><span data-language="zh">研讨会论文 · 第 13 页图 6</span></a>
+              <p data-language="en">Follow the two rightmost columns as the gripper lifts a can in UniVTAC. The simulated pads register no contact, then a touch on one side, then pressure on both sides.</p>
+              <p data-language="zh">看最右侧两列。UniVTAC 中，夹爪接近罐子时，两侧模拟触觉垫都没有受压。随后一侧先接触，转动时两侧都留下了压痕。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="role" aria-labelledby="contribution">
+        <h2 id="contribution"><span data-language="en">My contribution</span><span data-language="zh">我的贡献</span></h2>
+        <dl>
+          <dt><span data-language="en">Scene generation</span><span data-language="zh">场景生成</span></dt>
+          <dd data-language="en">I built the LLM-driven x2env workflow to turn multimodal requests into simulation scenes and check their physical constraints.</dd>
+          <dd data-language="zh">我开发的 x2env 用大语言模型解析多模态输入，生成仿真场景并检查物理约束。</dd>
+          <dt><span data-language="en">Failure analysis</span><span data-language="zh">失败分析</span></dt>
+          <dd data-language="en">I designed the outer agent loop to compare failed rollouts frame by frame, diagnose contact errors and select demonstrations for another attempt.</dd>
+          <dd data-language="zh">我设计了外层智能体循环，让它逐帧比较多次失败的尝试，结合触觉信号分析接触问题，再为下一轮选择示范。</dd>
+          <dt><span data-language="en">Replay and validation</span><span data-language="zh">回放与校验</span></dt>
+          <dd data-language="en">I improved DataEngine ingestion, synchronized visuotactile demonstrations and checked trajectories for missing sensors, unequal stream lengths and invalid actions. I also helped evaluate the benchmarks.</dd>
+          <dd data-language="zh">我改进了 DataEngine 的数据接入，处理并同步回放视觉与触觉示范，自动检查传感器缺失、各路数据长度不一致和动作越界等问题，也参与了基准评测。</dd>
+        </dl>
+        <a href="https://github.com/LV-Robotics-Lab/robot-harness-gen-env"><span data-language="en">x2env on GitHub</span><span data-language="zh">查看 x2env 代码</span></a>
+      </section>
+    </div>
+
+    <section id="evidence" class="reading" aria-labelledby="evidence-title">
+      <h2 id="evidence-title"><span data-language="en">What changed in simulation?</span><span data-language="zh">仿真里，哪些变化可以验证？</span></h2>
+      <article>
+        <h3><span data-language="en">PandaPush · 32 layout edits</span><span data-language="zh">PandaPush · 32 次布局改动</span></h3>
+        <div>
+          <p data-language="en">With execution feedback, six more cases met both criteria. The policy adapted to the new layout and retained the original task. Collecting extra demonstrations took 100 fewer attempts across the study.</p>
+          <p data-language="zh">引入执行反馈后，既能适应新布局、又能保留原任务能力的案例多了 6 个。整个实验中，补充示范所需的尝试共减少了 100 次。</p>
+          <p data-language="en">These differences apply to this set of edits. The benefit of touch varied with the task’s contact demands.</p>
+          <p data-language="zh">这些差值只反映这组布局改动。触觉能帮上多大忙，还取决于任务对接触操作的要求。</p>
+          <a class="source" href="/assets/home/CV-en-30-11-26.pdf#page=1"><span data-language="en">Layout experiments · CV, p. 1</span><span data-language="zh">布局实验 · 英文简历第 1 页</span></a>
+        </div>
+      </article>
+      <article id="boundary">
+        <h3><span data-language="en">LIBERO · A bowl on the stove</span><span data-language="zh">LIBERO · 把碗放上炉灶</span></h3>
+        <div>
+          <p data-language="en">In a separate study, our team found a one-frame mismatch. The camera recorded the scene before a step, but the action field stored the resulting pose. Comparing the pose with the next observation fixed the check without changing the source data.</p>
+          <p data-language="zh">在另一项实验里，团队发现记录错开了一帧。画面拍在动作之前，动作字段记下的却是执行后的姿态。改用下一帧核对姿态，就能修正检查逻辑，原始数据无需改动。</p>
+          <p data-language="en">Using one demonstration, the team observed <strong>0/3 successes before fine-tuning and 3/3 after</strong>. Both runs used the same three reset seeds and 300-step limit. We used those seeds for diagnosis, so testing on unseen seeds remains the next step.</p>
+          <p data-language="zh">团队只使用了一段示范。<strong>微调前 3 次均失败，微调后 3 次均成功。</strong>两轮都使用相同的 3 个初始随机种子，每次最多 300 步。这些种子也用于诊断失败。是否能泛化，还要换一组种子再测。</p>
+          <a class="source" href="/34_TacHarness_Agentic_Infrastr.pdf#page=7"><span data-language="en">Team experiment · Workshop paper, §4.1, p. 7</span><span data-language="zh">团队实验 · 研讨会论文第 7 页 §4.1</span></a>
+        </div>
+      </article>
+    </section>
+    <section class="reading" aria-labelledby="papers">
+      <h2 id="papers"><span data-language="en">Papers</span><span data-language="zh">论文与手稿</span></h2>
+      <p>
+        <span data-language="en">CoRL 2026 CSIR Workshop · Accepted</span><span data-language="zh">CoRL 2026 CSIR 研讨会 · 已接收</span>
+        <a href="/34_TacHarness_Agentic_Infrastr.pdf"><span data-language="en">Paper PDF</span><span data-language="zh">论文 PDF</span></a>
+        <a href="https://openreview.net/forum?id=V8hQBmyydD">OpenReview</a>
+      </p>
+      <p>
+        <span data-language="en">CVPR 2027 · Follow-up manuscript submitted</span><span data-language="zh">CVPR 2027 · 后续手稿已投稿</span>
+        <a href="/assets/home/CV-en-30-11-26.pdf#page=1"><span data-language="en">CV, p. 1</span><span data-language="zh">英文简历第 1 页</span></a>
+      </p>
+    </section>
+  </main>
+  <footer class="study">
+    <a href="mailto:bingsheng_xie@u.nus.edu?subject=Research%20collaboration%20on%20robot%20learning"><span data-language="en">Discuss a research collaboration</span><span data-language="zh">联系我讨论研究合作</span></a>
+    <a href="/services.html"><span data-language="en">Explore applied project services</span><span data-language="zh">了解应用项目服务</span></a>
+    <a href="mailto:bingsheng_xie@u.nus.edu">bingsheng_xie@u.nus.edu</a>
+  </footer>
+</body>
+</html>

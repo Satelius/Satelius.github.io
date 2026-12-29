@@ -157,3 +157,15 @@ html {
 @media (max-width: 700px) {
   .profile-nav a { padding-inline: 4px; }
 }
+.home-pathways { width: min(88%, 900px); margin: 0 auto 2.2rem; padding: 1.4rem 0 0; border-top: 1px solid var(--line); }
+.pathway-intro { display: grid; grid-template-columns: minmax(140px, .35fr) 1fr; gap: 1.4rem; align-items: start; margin-bottom: 1.1rem; }
+.pathway-kicker, .pathway-number { color: var(--wine); font: 700 11px/1.4 "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.pathway-position { max-width: 42rem; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.pathway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.pathway-card { display: flex; min-height: 190px; flex-direction: column; gap: .7rem; padding: 1.15rem; color: var(--ink); background: var(--paper-bright); text-decoration: none; transition: transform 160ms ease, background 160ms ease; }
+.pathway-card:hover { position: relative; z-index: 1; transform: translateY(-2px); background: var(--control-surface); }
+.pathway-card strong { color: var(--wine); font: 400 clamp(1.35rem, 2.6vw, 2.1rem)/1.15 Instrument, Georgia, serif; }
+.pathway-card > span:not(.pathway-number) { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.pathway-card b { margin-top: auto; color: var(--wine); font: 700 12px/1.4 "Cascadia Mono", Consolas, monospace; text-transform: uppercase; }
+@media (max-width: 650px) { .home-pathways { width: min(88%, 680px); } .pathway-intro { grid-template-columns: 1fr; gap: .5rem; } .pathway-grid { grid-template-columns: 1fr; } .pathway-card { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .pathway-card { transition: none; } }

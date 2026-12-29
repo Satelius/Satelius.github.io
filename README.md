@@ -2,6 +2,8 @@
 
 `Satelius.github.io` 的零构建静态站点。首页为双语个人主页，包含可搜索、可筛选的网页档案。档案的分类和检索元数据维护在 `assets/pages-data.js`。
 
+2026-12-29：新增 `pages/applied-work/` 应用作品集、三个完整公开作品页和三个匿名化项目框架页。新增 `services.html` 服务说明页，首页增加 Research 与 Applied Work 双入口。新页面继续使用 `assets/site-theme.css`、`assets/applied.css` 和 `assets/site-preferences.js`，不引入构建步骤或前端框架。
+
 2026-10-26：项目进展 SELF-IMPROVING 首项为[Tactile-ETA 复现结果与方法详解](pages/project-progress/self-improving/tactile-eta-paper-companion/overview/)，第二项为[逐页论文伴读](pages/project-progress/self-improving/tactile-eta-paper-companion/)。直接访问复现页后输入 PIN 会返回复现页；伴读保留独立返回路径。
 
 2026-10-20：项目进展 SELF-IMPROVING 首条新增[元动作 Smooth 成功视频对照](pages/project-progress/self-improving/meta-smooth-success-2026-10-20/)。页面包含成功 OFF、两条195帧成功 ON、前两轮负结果与逐帧证据。公开副本仅脱敏日志中的本机路径和 GPU UUID；每层 `source-manifest.json` 保留原制品清单，`manifest.json` 绑定发布副本并记录变化。沿用项目进展会话门禁，未修改原生成功或指标口径。
@@ -25,6 +27,7 @@ personal_web/
 ├── README.md
 ├── index.html
 ├── experience.html
+├── services.html
 ├── robots.txt
 ├── sitemap.xml
 ├── assets/
@@ -33,12 +36,21 @@ personal_web/
 │   ├── site.js
 │   ├── site-theme.css
 │   ├── site-preferences.js
+│   ├── applied.css
 │   ├── legacy-theme.css
 │   ├── home/
 │   └── styles.css
 └── pages/
     ├── field-notes/
     │   └── index.html
+    ├── applied-work/
+    │   ├── index.html
+    │   ├── flood-geo-ai/
+    │   ├── area-ranking-audit/
+    │   ├── x2env-tacharness/
+    │   ├── ai-code-review/
+    │   ├── road-scene-localization/
+    │   └── spatial-agent-engine/
     ├── harness-contract/
     │   ├── index.html
 ├── experience.html
