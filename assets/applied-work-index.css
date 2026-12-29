@@ -1,0 +1,29 @@
+/* The selected-work cards use real project evidence as a quiet visual index. */
+.selected-grid { background: var(--site-line); }
+.selected-grid .applied-card { position: relative; isolation: isolate; min-height: 31rem; overflow: hidden; padding: 0; background: var(--site-paper); }
+.selected-grid .applied-card:hover { background: var(--site-paper); }
+.selected-grid .card-ghost { position: absolute; z-index: 0; inset: 0; background-position: center top; background-repeat: no-repeat; background-size: cover; opacity: .3; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 88%); mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 88%); pointer-events: none; transform: scale(1.01); transition: opacity 180ms ease, transform 180ms ease; }
+.selected-grid .flood-card .card-ghost { background-image: url("/assets/applied-work/flood-atlas-ghost.svg"); background-position: center top; }
+.selected-grid .area-card .card-ghost { background-image: url("/assets/applied-work/area-ranking-map.png"); background-position: center 8%; }
+.selected-grid .tac-card .card-ghost { background-image: url("/assets/tacharness/replay.jpg"); background-position: center top; }
+.selected-grid .applied-card:hover .card-ghost, .selected-grid .applied-card:focus-visible .card-ghost { opacity: .34; transform: scale(1.025); }
+.selected-grid .card-content { position: relative; z-index: 1; display: flex; min-height: 31rem; flex-direction: column; padding: 1.35rem; background: linear-gradient(to bottom, color-mix(in srgb, var(--site-paper) 42%, transparent) 0%, color-mix(in srgb, var(--site-paper) 78%, transparent) 38%, var(--site-paper) 72%); }
+.selected-grid .card-index { margin-bottom: 0; }
+.selected-grid .applied-card h3 { max-width: 17ch; margin-top: 4rem; }
+.selected-grid .card-brief { display: grid; gap: .58rem; margin-top: .35rem; color: var(--site-muted); font-size: .84rem; line-height: 1.45; }
+.selected-grid .card-brief > span { display: block; }
+.selected-grid .card-brief b { display: inline-block; min-width: 4.35rem; color: var(--site-wine); font: 700 .64rem/1.25 var(--applied-mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: baseline; }
+.selected-grid .card-link { margin-top: auto; padding-top: 1.45rem; }
+@media (max-width: 820px) {
+  .selected-grid .applied-card, .selected-grid .card-content { min-height: 29rem; }
+  .selected-grid .applied-card h3 { margin-top: 3rem; }
+}
+@media (max-width: 560px) {
+  .selected-grid .applied-card, .selected-grid .card-content { min-height: 25rem; }
+  .selected-grid .card-content { padding: 1.15rem; }
+  .selected-grid .applied-card h3 { margin-top: 2.2rem; }
+  .selected-grid .card-brief { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .selected-grid .card-ghost { transition: none; }
+}

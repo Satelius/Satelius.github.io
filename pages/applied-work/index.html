@@ -9,6 +9,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site-theme.css">
   <link rel="stylesheet" href="/assets/applied.css">
+  <link rel="stylesheet" href="/assets/applied-work-index.css">
   <script src="/assets/site-preferences.js"></script>
   <title>Applied Work · Bingsheng Xie</title>
 </head>
@@ -56,10 +57,28 @@
       <p class="applied-eyebrow"><span data-language="en">01 / selected work</span><span data-language="zh">01 / 作品选集</span></p>
       <div><h2 id="selected-title"><span data-language="en">Three projects with public evidence.</span><span data-language="zh">三个有公开证据的项目。</span></h2><p><span data-language="en">Each page describes the problem, my contribution, the verification path and the boundary of the result.</span><span data-language="zh">每个页面都把问题、我的个人贡献、验证路径和结果边界说清楚。</span></p></div>
     </div>
-    <div class="applied-grid">
-      <a class="applied-card" href="/pages/applied-work/flood-geo-ai/"><span class="card-index">01 / FLOOD GEOAI</span><h3><span data-language="en">Flood GeoAI for Urban Mobility in Singapore</span><span data-language="zh">新加坡城市出行的 Flood GeoAI</span></h3><p><span data-language="en">Flood notices, rainfall, traffic cameras and road networks assembled into a reproducible mobility research prototype.</span><span data-language="zh">把积水通报、降雨、交通摄像头和道路网络接成一条可复现的城市出行研究原型。</span></p><span class="card-link"><span data-language="en">Open project ↗</span><span data-language="zh">打开项目 ↗</span></span></a>
-      <a class="applied-card" href="/pages/applied-work/area-ranking-audit/"><span class="card-index">02 / AREA RANKING AUDIT</span><h3><span data-language="en">Area Ranking Audit for ArcGIS Pro</span><span data-language="zh">ArcGIS Pro 区域排名审计</span></h3><p><span data-language="en">A reusable workflow for indicator construction, hard-condition checks, ranking and HTML reporting.</span><span data-language="zh">一套可复用的指标构建、硬条件检查、区域排名和 HTML 报告工作流。</span></p><span class="card-link"><span data-language="en">Open project ↗</span><span data-language="zh">打开项目 ↗</span></span></a>
-      <a class="applied-card" href="/pages/applied-work/x2env-tacharness/"><span class="card-index">03 / X2ENV + TACHARNESS</span><h3><span data-language="en">x2env and TacHarness</span><span data-language="zh">x2env 与 TacHarness</span></h3><p><span data-language="en">LLM-assisted environment generation, replay and validation for visuotactile robot experiments.</span><span data-language="zh">面向视觉触觉机器人实验的 LLM 环境生成、回放与验证。</span></p><span class="card-link"><span data-language="en">Open project ↗</span><span data-language="zh">打开项目 ↗</span></span></a>
+    <div class="applied-grid selected-grid">
+      <a class="applied-card applied-card--featured flood-card" href="/pages/applied-work/flood-geo-ai/">
+        <span class="card-ghost" aria-hidden="true"></span>
+        <span class="card-content"><span class="card-index">01 / FLOOD GEOAI</span><h3><span data-language="en">Flood GeoAI for Urban Mobility in Singapore</span><span data-language="zh">新加坡城市出行的 Flood GeoAI</span></h3>
+          <span class="card-brief" data-language="en"><span><b>Problem</b> Flood alerts and road decisions arrive as fragmented evidence.</span><span><b>Built</b> Event atlas, route comparison and a reproducible spatial baseline.</span><span><b>Proof</b> 7 events · 14,000 simulated trips · public GitHub.</span></span>
+          <span class="card-brief" data-language="zh"><span><b>问题</b> 积水通报与道路决策分散在不同证据中。</span><span><b>交付</b> 事件图集、路线对比和可复现空间基线。</span><span><b>证据</b> 7 次事件 · 14,000 条模拟行程 · 公开 GitHub。</span></span>
+          <span class="card-link"><span data-language="en">Open project ↗</span><span data-language="zh">打开项目 ↗</span></span></span>
+      </a>
+      <a class="applied-card applied-card--featured area-card" href="/pages/applied-work/area-ranking-audit/">
+        <span class="card-ghost" aria-hidden="true"></span>
+        <span class="card-content"><span class="card-index">02 / AREA RANKING AUDIT</span><h3><span data-language="en">Area Ranking Audit for ArcGIS Pro</span><span data-language="zh">ArcGIS Pro 区域排名审计</span></h3>
+          <span class="card-brief" data-language="en"><span><b>Problem</b> Area rankings are hard to inspect when indicators and gates are mixed.</span><span><b>Built</b> Indicator builder, eligibility checks and a report-ready ranking workflow.</span><span><b>Proof</b> ArcGIS layers · HTML report · MIT-licensed GPKX.</span></span>
+          <span class="card-brief" data-language="zh"><span><b>问题</b> 指标和硬条件混在一起时，区域排名很难复核。</span><span><b>交付</b> 指标构建、资格检查和可出报告的排名工作流。</span><span><b>证据</b> ArcGIS 图层 · HTML 报告 · MIT 许可 GPKX。</span></span>
+          <span class="card-link"><span data-language="en">Open project ↗</span><span data-language="zh">打开项目 ↗</span></span></span>
+      </a>
+      <a class="applied-card applied-card--featured tac-card" href="/pages/applied-work/x2env-tacharness/">
+        <span class="card-ghost" aria-hidden="true"></span>
+        <span class="card-content"><span class="card-index">03 / X2ENV + TACHARNESS</span><h3><span data-language="en">x2env and TacHarness</span><span data-language="zh">x2env 与 TacHarness</span></h3>
+          <span class="card-brief" data-language="en"><span><b>Problem</b> Robot demonstrations fail without a dependable replay path.</span><span><b>Built</b> Transferable scene generation, synchronized replay and validation checks.</span><span><b>Proof</b> Public paper, codebase and replay evidence.</span></span>
+          <span class="card-brief" data-language="zh"><span><b>问题</b> 没有可靠回放链路，机器人示范很难复用和排错。</span><span><b>交付</b> 可迁移环境生成、同步回放和验证检查。</span><span><b>证据</b> 公开论文、代码库和回放证据。</span></span>
+          <span class="card-link"><span data-language="en">Open project ↗</span><span data-language="zh">打开项目 ↗</span></span></span>
+      </a>
     </div>
   </section>
   <section class="applied-shell applied-section" aria-labelledby="drafts-title">
