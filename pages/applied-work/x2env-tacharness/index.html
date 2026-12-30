@@ -36,22 +36,29 @@
     </div>
   </header>
   <main class="study">
-    <header class="intro columns" id="result">
-      <div>
-        <p class="byline">
-          <a href="/pages/applied-work/"><span data-language="en">Applied Work</span><span data-language="zh">应用作品</span></a>
-          <span aria-hidden="true"> / </span>LV Robotics Lab
-        </p>
-        <h1 lang="en">x2env <span>+</span> TacHarness</h1>
-        <p class="lead" data-language="en">I built x2env to generate and validate robot simulations. In TacHarness, I aligned camera images, touch and actions so we could trace a failed attempt frame by frame.</p>
-        <p class="lead" data-language="zh">我开发了 x2env，用来生成和验证机器人仿真环境。在 TacHarness 中，我把画面、触觉信号和动作对齐，方便团队逐帧追查机器人在哪一步出了错。</p>
+    <header class="intro delivery-hero" id="result">
+      <div class="delivery-hero-copy">
+        <p class="byline"><a href="/pages/applied-work/"><span data-language="en">Applied Work</span><span data-language="zh">应用作品</span></a><span aria-hidden="true"> / </span>LV Robotics Lab</p>
+        <h1 lang="en">Simulation environments that can be <span>generated, checked and replayed.</span></h1>
+        <h1 lang="zh">把仿真环境变成可以<span>生成、校验和回放的交付物。</span></h1>
+        <p class="lead" data-language="en">I built x2env and TacHarness around a practical handoff: generate a new scene, validate the sensors and actions, replay what happened, then package the environment and report so another team can inspect and continue.</p>
+        <p class="lead" data-language="zh">我围绕实际交接设计 x2env 与 TacHarness：生成新场景，校验传感器和动作，回放失败过程，再把仿真环境与验证报告交付给下一位使用者继续检查。</p>
       </div>
-      <div class="replay-result">
-        <p class="context" lang="en">LIBERO <span aria-hidden="true">/</span> <span data-language="en">Kitchen</span><span data-language="zh" lang="zh-CN">厨房场景</span></p>
-        <p class="ratio">46<span>/50</span></p>
-        <p data-language="en">successful replays after I retargeted the original trajectories to an edited kitchen layout.</p>
-        <p data-language="zh">厨房布局改变后，我重新适配了原轨迹。50 次回放中有 46 次成功。</p>
-        <a class="source" href="/assets/home/CV-en-30-11-26.pdf#page=1"><span data-language="en">Replay study · CV, p. 1</span><span data-language="zh">回放实验 · 英文简历第 1 页</span></a>
+      <div class="capability-panel">
+        <p class="capability-kicker">X2ENV / TACHARNESS</p>
+        <p class="capability-title"><span data-language="en">What I can hand over</span><span data-language="zh">我可以交付什么</span></p>
+        <ul>
+          <li><span data-language="en">Transferable scene generation and layout edits</span><span data-language="zh">可迁移的场景生成与布局编辑</span></li>
+          <li><span data-language="en">Trajectory, sensor and action validation</span><span data-language="zh">轨迹、传感器与动作合法性检查</span></li>
+          <li><span data-language="en">Failure replay with synchronized visual–tactile evidence</span><span data-language="zh">同步视觉—触觉证据的失败回放</span></li>
+          <li><span data-language="en">Simulation package, report and reproducible run path</span><span data-language="zh">仿真环境包、验证报告和可复现运行流程</span></li>
+        </ul>
+      </div>
+      <div class="delivery-chain" aria-label="Delivery chain" data-en-label="Delivery chain" data-zh-label="交付链路">
+        <div><b>01</b><strong><span data-language="en">Generate</span><span data-language="zh">生成</span></strong><span data-language="en">Scene and layout</span><span data-language="zh">场景与布局</span></div>
+        <div><b>02</b><strong><span data-language="en">Validate</span><span data-language="zh">校验</span></strong><span data-language="en">Streams and actions</span><span data-language="zh">数据流与动作</span></div>
+        <div><b>03</b><strong><span data-language="en">Replay</span><span data-language="zh">回放</span></strong><span data-language="en">Failure evidence</span><span data-language="zh">失败证据</span></div>
+        <div><b>04</b><strong><span data-language="en">Package</span><span data-language="zh">交付</span></strong><span data-language="en">Environment and report</span><span data-language="zh">环境包与报告</span></div>
       </div>
     </header>
 
