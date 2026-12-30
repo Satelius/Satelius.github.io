@@ -185,7 +185,7 @@
 .study footer { padding-bottom: 4rem; }
 .study footer a { margin-right: 1.1rem; }
 
-.delivery-hero{padding:clamp(4.5rem,8vw,7rem) 0 clamp(2rem,4vw,3.5rem);border-bottom:1px solid var(--study-line);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.delivery-hero{padding:clamp(4.5rem,8vw,7rem) 0 clamp(2rem,4vw,3.5rem);border-bottom:1px solid var(--study-line);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(2rem,5vw,5rem);align-items:start}
 .delivery-hero h1{max-width:15ch;font-size:clamp(3.2rem,6.5vw,6.8rem);line-height:.94}
 .delivery-hero h1[lang="zh"]{display:none}
 .capability-panel{padding:1.25rem 1.35rem 1.4rem;border-top:3px solid var(--study-accent);background:var(--study-surface)}
