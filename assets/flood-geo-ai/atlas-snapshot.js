@@ -29,17 +29,18 @@
   const selectedCells = () => cells.filter(cell => cell.engine === state.engine && cell.cohort === state.cohort);
   const render = () => {
     const current = selectedCells();
+    const metricIndex = state.metric === 'km' ? 1 : 0;
     const byKey = new Map(current.map(cell => [`${cell.event}-${cell.band}`, cell]));
     const unit = state.metric === 'km' ? text('distance') : text('time');
     const rows = events.map((event, eventIndex) => `<tr><th scope="row"><span class="atlas-letter">${letters(eventIndex)}</span>${escape(event.road)}</th>${bands.map((_, bandIndex) => {
       const cell = byKey.get(`${eventIndex}-${bandIndex}`);
-      const value = median(cell.values.map(row => delta(row, state.metric)));
+      const value = median(cell.values.map(row => delta(row, metricIndex)));
       return `<td><a href="${escape(atlasHref(cell))}" aria-label="${escape(`${event.road} ${bands[bandIndex]} km ${fmt(value)} ${unit}`)}" title="${escape(text('open'))}">${fmt(value)}</a></td>`;
     }).join('')}</tr>`).join('');
     const summaryRows = ['local', 'ors'].flatMap(engine => ['natural', 'forced'].map(cohort => {
-      const values = cells.filter(cell => cell.engine === engine && cell.cohort === cohort).flatMap(cell => cell.values.map(row => delta(row, state.metric)));
-      const early = median(cells.filter(cell => cell.engine === engine && cell.cohort === cohort).flatMap(cell => cell.values.map(row => (row[2 + state.metric] - row[state.metric]) / (state.metric ? 1000 : 60))));
-      const late = median(cells.filter(cell => cell.engine === engine && cell.cohort === cohort).flatMap(cell => cell.values.map(row => (row[4 + state.metric] - row[state.metric]) / (state.metric ? 1000 : 60))));
+      const values = cells.filter(cell => cell.engine === engine && cell.cohort === cohort).flatMap(cell => cell.values.map(row => delta(row, metricIndex)));
+      const early = median(cells.filter(cell => cell.engine === engine && cell.cohort === cohort).flatMap(cell => cell.values.map(row => (row[2 + metricIndex] - row[metricIndex]) / (metricIndex ? 1000 : 60))));
+      const late = median(cells.filter(cell => cell.engine === engine && cell.cohort === cohort).flatMap(cell => cell.values.map(row => (row[4 + metricIndex] - row[metricIndex]) / (metricIndex ? 1000 : 60))));
       return `<tr><th scope="row">${text(engine)} · ${text(cohort)}</th><td>${fmt(early)}</td><td>${fmt(late)}</td><td>${fmt(median(values))}</td></tr>`;
     })).join('');
     mount.innerHTML = `<div class="atlas-snapshot-head"><div><p class="atlas-snapshot-kicker">PUBLIC ATLAS / 7 × 5 CELLS</p><h2>${text('title')}</h2><p>${text('subtitle')}</p></div><div class="atlas-snapshot-controls"><label>${text('engine')}<select data-atlas-setting="engine"><option value="ors"${state.engine === 'ors' ? ' selected' : ''}>${text('ors')}</option><option value="local"${state.engine === 'local' ? ' selected' : ''}>${text('local')}</option></select></label><label>${text('cohort')}<select data-atlas-setting="cohort"><option value="natural"${state.cohort === 'natural' ? ' selected' : ''}>${text('natural')}</option><option value="forced"${state.cohort === 'forced' ? ' selected' : ''}>${text('forced')}</option></select></label><label>Unit<select data-atlas-setting="metric"><option value="min"${state.metric === 'min' ? ' selected' : ''}>${text('time')}</option><option value="km"${state.metric === 'km' ? ' selected' : ''}>${text('distance')}</option></select></label></div></div><div class="atlas-table-wrap"><table class="atlas-snapshot-table"><caption>${text('subtitle')}</caption><thead><tr><th scope="col">Event</th>${bands.map(band => `<th scope="col">${band} km</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><div class="atlas-snapshot-summary"><h3>${text('summary')}</h3><table><thead><tr><th scope="col">${text('engine')} · ${text('cohort')}</th><th scope="col">${text('early')}</th><th scope="col">${text('late')}</th><th scope="col">${text('timing')}</th></tr></thead><tbody>${summaryRows}</tbody></table></div><p class="atlas-snapshot-note">${text('note')} <a href="../../flood-mobility/">${locale() === 'zh' ? '打开完整交互图集 ↗' : 'Open the full interactive atlas ↗'}</a></p>`;
